@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ category.name }}</h2>
+
+<div class="books">
+
+{% for book in books %}
+
+<div class="card">
+
+<a href="{% url 'book_detail' book.id %}">
+    <img src="{{ book.image.url }}">
+</a>
+
+<div class="card-body">
+
+<a href="{% url 'book_detail' book.id %}">
+<h3>{{ book.title }}</h3>
+</a>
+
+<p>{{ book.author }}</p>
+
+<p class="price">{{ book.price }} so'm</p>
+
+ <button class="btn" onclick="addToCart({{ book.id }})">
+    Xarid qilish
+</button>
+
+<!--<button class="btn">Xarid qilish</button>-->
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Savat</h2>
+
+{% for item in items %}
+
+<div class="drawer-item">
+
+<div class="drawer-image">
+<img src="{{ item.book.image.url }}">
+</div>
+
+<div class="drawer-info">
+
+<h4>{{ item.book.title }}</h4>
+
+<p class="drawer-price">{{ item.book.price }} so'm</p>
+
+<div class="drawer-qty">
+
+<a href="{% url 'decrease_quantity' item.id %}" class="qty-btn">−</a>
+
+<span>{{ item.quantity }}</span>
+
+<a href="{% url 'increase_quantity' item.id %}" class="qty-btn">+</a>
+
+</div>
+
+<a href="{% url 'remove_from_cart' item.id %}" class="remove-btn">
+❌ O'chirish
+</a>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>Savat bo'sh</p>
+
+{% endfor %}
+
+<div class="drawer-total">
+<b>Jami:</b> {{ total_price }} so'm
+</div>
+
+<button class="checkout-btn">
+🛍 Buyurtma berish
+</button>
+
+{% endblock %}

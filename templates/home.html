@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 style="margin-bottom:20px;">Kitob kategoriyalari</h2>
+
+<div class="categories">
+
+{% for category in categories %}
+
+<a href="{% url 'category_books' category.id %}" class="category-card">
+
+{{ category.name }}
+
+</a>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
